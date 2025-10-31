@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>📊 تحلیل Open Interest کل بازار و تک‌نماد</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <header class="sidebar-header">
+            <h1>📊 تحلیل جریان پول هوشمند</h1>
+            <p class="subtitle">مقایسهٔ Open Interest در نمای کلی بازار و نماد منتخب</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card" id="statBuy">
+                <h3>OI خرید</h3>
+                <div class="stat-value" id="buyOI">0.000</div>
+                <div class="stat-change" id="buyChange">—</div>
+                <span class="stat-info">آخرین بروزرسانی: <span id="buyInfo">نامشخص</span></span>
+            </div>
+            <div class="stat-card" id="statSell">
+                <h3>OI فروش</h3>
+                <div class="stat-value" id="sellOI">0.000</div>
+                <div class="stat-change" id="sellChange">—</div>
+                <span class="stat-info">آخرین بروزرسانی: <span id="sellInfo">نامشخص</span></span>
+            </div>
+            <div class="stat-card" id="statNet">
+                <h3>خالص OI</h3>
+                <div class="stat-value" id="netOI">0.000</div>
+                <div class="stat-change" id="netChange">—</div>
+                <span class="stat-info">آخرین بروزرسانی: <span id="netInfo">نامشخص</span></span>
+            </div>
+            <div class="stat-card" id="statTrend">
+                <h3>روند کلی بازار</h3>
+                <div class="stat-value" id="trend">منتظر داده...</div>
+                <span class="stat-info" id="trendInfo">بر اساس ۰ روز</span>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2>نمودار OI کل بازار</h2>
+            <div class="chart-wrapper">
+                <canvas id="oiChart"></canvas>
+            </div>
+        </section>
+
+        <section class="top-volume-section">
+            <div class="section-header">
+                <h2>۱۰ نماد برتر حجمی (آخرین روز)</h2>
+                <span class="section-subtitle" id="topVolumeDate">در حال بارگذاری...</span>
+            </div>
+            <div class="chart-wrapper horizontal-chart">
+                <canvas id="topVolumeChart"></canvas>
+            </div>
+        </section>
+    </aside>
+
+    <main class="main-content">
+        <section class="symbol-controls">
+            <div class="control search-control">
+                <label for="symbolSearch">جستجوی نماد</label>
+                <input id="symbolSearch" type="text" placeholder="نماد مورد نظر را بنویس..." autocomplete="off">
+            </div>
+            <div class="control ma-control">
+                <label for="maPeriodSelect">دورهٔ MA نمودار نماد</label>
+                <select id="maPeriodSelect">
+                    <option value="2">۲ روزه</option>
+                    <option value="3" selected>۳ روزه</option>
+                    <option value="4">۴ روزه</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="symbol-chart-section">
+            <div class="section-header">
+                <h2 id="symbolChartTitle">نمودار OI نماد منتخب</h2>
+                <span class="section-subtitle" id="symbolChartSubtitle">ابتدا نماد را از لیست انتخاب کنید</span>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="singleSymbolChart"></canvas>
+            </div>
+        </section>
+
+        <section class="symbol-table-section">
+            <div class="section-header">
+                <h2>لیست نمادها</h2>
+                <span class="section-subtitle" id="symbolCountInfo">۰ نماد</span>
+            </div>
+            <div class="table-container">
+                <table id="symbolTable">
+                    <thead>
+                    <tr>
+                        <th data-sort-key="symbol">نماد</th>
+                        <th data-sort-key="pm_ratio">P/M</th>
+                        <th data-sort-key="diff_3month">% اختلاف سقف اول</th>
+                        <th data-sort-key="risk">ریسک</th>
+                        <th data-sort-key="volume_7days">میانگین حجم ۷ روزه</th>
+                        <th data-sort-key="monthly_volume">میانگین حجم ۲۱ روزه</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td colspan="6" class="empty-row">در حال بارگذاری داده‌ها...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
